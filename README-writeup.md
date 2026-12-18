@@ -65,6 +65,20 @@ code:
 03_neural_network.ipynb for the neural network.
 
 
-Results and Interpretation: Review of modeling results and interpretation of performance
+# Results and Interpretation: Review of modeling results and interpretation of performance
 
-Conclusion and Next Steps: Summary of models and next steps for further analysis
+Over the 30-day test period, the neural network performed best, with an average error of 3.27 °C, followed by Chronos-2 at 3.57 °C and climatology at 3.82 °C. The naive forecast performed far worse at 7.12 °C, because November 6 was a warm day and it kept predicting that temperature well into December as the weather cooled. Because the more advanced models were only marginally better than the climatology one (only about 0.25 °C for Chronos-2 and 0.55 °C for the neural network), this suggests that most of what the models learned is the seasonal pattern, which is the same information climatology uses.
+
+We were surprised that the neural network beat the Chronos forecasting. It is likely because the neural network was specially trained on just this data. However, the differences between the top three methods are small and come from a single 30-day window, so a different test period could change their order.
+
+![Forecast vs actual temperatures](forecast.png)]
+
+The forecast chart shows the 30-day test period. Both models produce relatively smooth forecasts that follow the seasonal cooling from November into December, while the actual temperatures vary more.
+
+The shaded band on the chart shows Chronos-2's 80% uncertainty range. Nearly all of the actual temperatures fall inside it, but it is really wide. So while Chronos-2 cannot predict individual temperatures, it gives an uncertainty range.
+
+![Forecast beyond the dataset](future_forecast.png)]
+
+We also used Chronos-2 with all available data to forecast the 30 days beyond the end of the dataset (December 7, 2026 to January 5, 2027). The forecast declines from about 9.4 °C to 5.7 °C, which is consistent with the December and January monthly averages from our EDA. Its 80% range is wide, so it is pretty uncertain. TThe model forecasts the seasonal trend rather than specific weather days.
+
+# Conclusion and Next Steps: Summary of models and next steps for further analysis

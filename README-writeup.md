@@ -71,14 +71,24 @@ Over the 30-day test period, the neural network performed best, with an average 
 
 We were surprised that the neural network beat the Chronos forecasting. It is likely because the neural network was specially trained on just this data. However, the differences between the top three methods are small and come from a single 30-day window, so a different test period could change their order.
 
+Chronos charts:
+
 ![Forecast vs actual temperatures](forecast.png)]
 
-The forecast chart shows the 30-day test period. Both models produce relatively smooth forecasts that follow the seasonal cooling from November into December, while the actual temperatures vary more.
+The forecast chart shows the 30-day test period. The chronos model shows a smooth declining line while the actual temperature jumps around that line. However, the chronos model is still consistent with the seasonal trend.
 
-The shaded band on the chart shows Chronos-2's 80% uncertainty range. Nearly all of the actual temperatures fall inside it, but it is really wide. So while Chronos-2 cannot predict individual temperatures, it gives an uncertainty range.
+The shaded band on the chart shows Chronos-2's 80% uncertainty range. Nearly all of the actual temperatures fall inside it, but it is really wide.
 
 ![Forecast beyond the dataset](future_forecast.png)]
 
 We also used Chronos-2 with all available data to forecast the 30 days beyond the end of the dataset (December 7, 2026 to January 5, 2027). The forecast declines from about 9.4 °C to 5.7 °C, which is consistent with the December and January monthly averages from our EDA. Its 80% range is wide, so it is pretty uncertain. TThe model forecasts the seasonal trend rather than specific weather days.
 
 # Conclusion and Next Steps: Summary of models and next steps for further analysis
+
+Across all methods, the main finding is that the models captured the seasonal trend but not day-to-day weather. None of them predicted the sudden changes in the test period. Over a shorter 7-day horizon, simply repeating the most recent temperature worked best.
+
+
+The biggest limitation is that every model only saw one variable of maximum temperatures. Real weather systems use other atmospheric data such as air pressure, humidity and wind. Our results also come from a single 30-day test window, so the results may vary using other times of the year.
+
+
+For further analysis, we can find ways to include additional variables and see if they improve accuracy. We can also test the models across multiple windows in multiple seasons to see if there are any changes and compare the models more reliably. We could also play with the parameters in the neural network. Finally, fine-tuning Chronos-2 on New York City data could show whether combining a pretrained model with local training can combine the advantages of neural network and chronos.

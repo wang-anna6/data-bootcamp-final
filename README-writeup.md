@@ -40,7 +40,30 @@ This chart averages max temps by month and plots by month; it shows the seasonal
 To measure how unpredictable the weather is in the short term, we calculated daily change. On average, the high changes by 3.23 °C from one day to the next, and on the most extreme 5% of days it changed by more than 8.9 °C. Sudden large drops are more common than large rises. These sudden drops were the hardest days to forecast.
 
 
-Models and Methods: Overview of models and implementation
+# Models and Methods: Overview of models and implementation
+
+We compared four models, chronos-2, a neural network, a dummmy that repeats the last day, and a historical average model. All models only used temp maximum values.
+
+
+1. Our main model is Chronos-2, found on huggingface. It predicts future values from past values. Instead of a single number, it outputs a range of likely values for each future day. We used its median (0.5 quantile) as the main forecast and its 0.1 and 0.9 quantiles to form an 80% uncertainty range.
+   
+
+3. we built a simple neural network in PyTorch. Each example took 60 consecutive days as input and the following 30 days as the target. The network has three hidden layers of 128, 64 and 32 neurons with ReLU, and an output layer of 30 neurons for 30 days. We trained it for 300 epochs using mean squared error loss and the Adam optimizer with a learning rate of 0.01, and fixed the random seed.
+   
+
+5. we compared them to two simple baselines that require no machine learning. The dummy forecast sets every future day equal the last observed day. The climatology forecast sets each future day as the historical average for that calendar date, for example the average of all past November 20ths.
+
+
+All data not including the last 30 days was used as history and as training data, and the final 30 days were saved as a test set. Each method forecasted those 30 days without seeing them, and we scored by comparing to the actual temperatures using mean absolute error (the average number of degrees by which a forecast missed the actual temperature). For Chronos-2 and the baselines, we also repeated the test with a 7-day horizon (November 30 to December 6), but it is not shown in the notebook - the result of that was the dummy model performed the best.
+
+code:
+
+01_eda.ipynb for exploratory data analysis
+
+02_modeling.ipynb for the Chronos-2 forecasts, baselines and evaluation
+
+03_neural_network.ipynb for the neural network.
+
 
 Results and Interpretation: Review of modeling results and interpretation of performance
 

@@ -4,11 +4,11 @@
 
 Predictive question: How well can a model predict the maximum temperature of the next 30 days given historical data?
 
-With a pretrained model, we try to predict the maximum temperature of each day in the next 30 days using date and maximum temperature data from 2015 to 2026. Our data is 12 years (2015-2026) of NOAA temperature data in Central Park, and we used Chronos-2, a pre-trained time series model from Huggingface. It predicts sequences of numbers given along with a range of uncertainty. We used this along with two other models, one being a dummy model that just repeated the last known day and the other predicting the max temperature of the current date with the average max temperature of the same date over the last years.
+With a pretrained model, we try to predict the maximum temperature of each day in the next 30 days using date and maximum temperature data from 2015 to 2026. Our data is 12 years (2015-2026) of NOAA temperature data in Central Park, and we used Chronos-2, a pre-trained time series model from Huggingface. It predicts sequences of numbers given along with a range of uncertainty. We used this along with three other models, one being a dummy model that just repeated the last known day; another predicting the max temperature of the current date with the average max temperature of the same date over the last years; and the last being a pytorch neural network.
 We scored using the mean absolute error.
 
-Our overall results when forecasting for the next 30 days showed Chronos-2 having only a 3.57 degree average error, better compared to the dummy model which had 7.12 degree average error and the historical average model which had a 3.82 mean error.
-Chronos-2 can predict overall seasonal trends well but not sudden cold or heat shocks.
+Our overall results when forecasting for the next 30 days showed the neural network performing the best with a 3.27 degree average error. Chronos-2 was second, having only a 3.57 degree average error, better compared to the dummy model which had 7.12 degree average error and the historical average model which had a 3.82 mean error.
+We found that the neural network did best because it was specialized to the noaa data while chronos was more generalized as a time series model. Chronos-2 can predict overall seasonal trends well but not sudden cold or heat shocks.
 Over a 7-day forecast, though, the dummy performed the best, which makes sense since days closer to each other would be more similar in temperature.
 
 # Data Description: Data source and description
@@ -28,6 +28,16 @@ Our data spanned from Jan 1, 2015 to Dec 6, 2026. The data had summary statistic
 
 This is the full max temperature history. It shows a strong and apparent yearly cycle that peaks at around 30–35 °C each summer and fall to around 0 °C each winter, repeating almost identically every year. 
 Underneath the seasonal trends, there is a lot of short-term day-to-day variation. This split between a predictable seasonal pattern and unpredictable daily variation is notable since the chronos-2 was better at predicting the former than latter.
+
+
+![Average max temperature by month](eda_monthly.png)
+
+This chart averages max temps by month and plots by month; it shows the seasonal cycle. January is the coldest month, averaging about 4.6 °C, and July is the warmest at about 30 °C. Temperatures rise from winter to summer and fall back. It is basically the information the climatology baseline relies on that averages historical temps over the years, just with individual days. Chronos-2 and the neural network capture this pattern.
+
+
+![Day-to-day change in max temperature](eda_changes.png)
+
+To measure how unpredictable the weather is in the short term, we calculated daily change. On average, the high changes by 3.23 °C from one day to the next, and on the most extreme 5% of days it changed by more than 8.9 °C. Sudden large drops are more common than large rises. These sudden drops were the hardest days to forecast.
 
 
 Models and Methods: Overview of models and implementation
